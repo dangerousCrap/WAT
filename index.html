@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stunde 3 · Bedürfnis, Bedarf, Nachfrage</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap');
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --purple-50: #EEEDFE;
+    --purple-400: #7F77DD;
+    --purple-600: #534AB7;
+    --coral-50: #FAECE7;
+    --coral-400: #D85A30;
+    --coral-600: #993C1D;
+    --amber-50: #FAEEDA;
+    --amber-400: #BA7517;
+    --amber-600: #854F0B;
+    --gray-50: #F6F5F0;
+    --gray-100: #EBEBDF;
+    --gray-600: #5F5E5A;
+    --gray-800: #2C2C2A;
+    --text: #1a1a18;
+    --muted: #5F5E5A;
+    --border: #D3D1C7;
+    --bg: #FAFAF7;
+    --card: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── Header ── */
+  .lesson-header {
+    background: var(--teal-600);
+    color: #fff;
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+  }
+  .lesson-header .subject-tag {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .75;
+    margin-bottom: .4rem;
+  }
+  .lesson-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    margin-bottom: .3rem;
+  }
+  .lesson-header p {
+    font-size: .9rem;
+    opacity: .8;
+  }
+
+  /* ── Progress bar ── */
+  .progress-bar-outer {
+    background: rgba(255,255,255,.2);
+    height: 4px;
+    margin-top: 1.2rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    background: #fff;
+    border-radius: 2px;
+    transition: width .4s ease;
+    width: 0%;
+  }
+  .progress-label { font-size: .75rem; opacity: .7; margin-top: .3rem; }
+
+  /* ── Step nav pills ── */
+  .step-nav {
+    display: flex;
+    gap: .5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    background: var(--teal-800);
+    padding: .6rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .step-pill {
+    font-size: .75rem;
+    padding: .25rem .75rem;
+    border-radius: 20px;
+    border: 1.5px solid rgba(255,255,255,.3);
+    color: rgba(255,255,255,.7);
+    cursor: pointer;
+    transition: all .2s;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .step-pill:hover { border-color: rgba(255,255,255,.8); color: #fff; }
+  .step-pill.active { background: #fff; color: var(--teal-800); border-color: #fff; font-weight: 600; }
+  .step-pill.done { background: var(--teal-400); border-color: var(--teal-400); color: #fff; }
+
+  /* ── Main ── */
+  main { max-width: 740px; margin: 0 auto; padding: 2rem 1.2rem 4rem; }
+
+  /* ── Section cards ── */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin-bottom: 1.4rem;
+  }
+  .section-title .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--teal-400);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: .85rem; flex-shrink: 0;
+  }
+  .section-title h2 { font-family: 'DM Serif Display', serif; font-size: 1.45rem; font-weight: 400; }
+
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .5rem; }
+  .card p, .card li { color: var(--text); }
+  .card ul { padding-left: 1.2rem; }
+  .card ul li { margin-bottom: .3rem; }
+
+  /* ── Lernziele ── */
+  .lernziel-list { list-style: none; padding: 0; }
+  .lernziel-list li {
+    display: flex; gap: .6rem; align-items: flex-start;
+    padding: .5rem 0;
+    border-bottom: 1px solid var(--gray-100);
+    font-size: .95rem;
+  }
+  .lernziel-list li:last-child { border-bottom: none; }
+  .lernziel-list li .check { color: var(--teal-400); font-size: 1.1rem; margin-top: .1rem; }
+
+  /* ── Begriffe cards ── */
+  .begriffs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+  .begriffs-card {
+    border-radius: 10px;
+    padding: 1.1rem;
+    border: 1.5px solid;
+  }
+  .begriffs-card.b1 { background: var(--purple-50); border-color: var(--purple-400); }
+  .begriffs-card.b2 { background: var(--teal-50); border-color: var(--teal-400); }
+  .begriffs-card.b3 { background: var(--coral-50); border-color: var(--coral-400); }
+  .begriffs-card h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+  .begriffs-card.b1 h3 { color: var(--purple-600); }
+  .begriffs-card.b2 h3 { color: var(--teal-600); }
+  .begriffs-card.b3 h3 { color: var(--coral-600); }
+  .begriffs-card .def { font-size: .85rem; color: var(--muted); margin-bottom: .5rem; }
+  .begriffs-card .beispiel { font-size: .85rem; }
+  .begriffs-card .formel {
+    margin-top: .6rem;
+    font-size: .78rem;
+    font-weight: 600;
+    padding: .25rem .5rem;
+    border-radius: 6px;
+    display: inline-block;
+  }
+  .b1 .formel { background: var(--purple-400); color: #fff; }
+  .b2 .formel { background: var(--teal-400); color: #fff; }
+  .b3 .formel { background: var(--coral-400); color: #fff; }
+
+  /* ── Merksatz ── */
+  .merksatz {
+    background: var(--teal-50);
+    border-left: 4px solid var(--teal-400);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: .95rem;
+  }
+  .merksatz strong { color: var(--teal-600); }
+
+  /* ── Video section ── */
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .video-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text);
+    display: block;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .video-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+  .video-thumb {
+    background: var(--gray-100);
+    display: flex; align-items: center; justify-content: center;
+    height: 110px;
+    font-size: 2.5rem;
+    position: relative;
+  }
+  .video-thumb .play-btn {
+    position: absolute;
+    background: rgba(0,0,0,.6);
+    color: #fff;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .video-info { padding: .8rem; }
+  .video-info .platform { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .video-info .vtitle { font-weight: 600; font-size: .88rem; margin-top: .1rem; }
+  .video-info .vdesc { font-size: .78rem; color: var(--muted); margin-top: .2rem; }
+
+  /* ── Aufgaben ── */
+  .aufgabe {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+  .aufgabe-num {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--teal-600);
+    margin-bottom: .3rem;
+  }
+  .aufgabe h3 { font-size: 1rem; margin-bottom: .7rem; }
+
+  /* Drag & Drop zone */
+  .drag-items { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .drag-item {
+    padding: .35rem .8rem;
+    border-radius: 20px;
+    border: 1.5px solid var(--teal-400);
+    background: var(--teal-50);
+    cursor: grab;
+    font-size: .85rem;
+    font-family: 'DM Sans', sans-serif;
+    user-select: none;
+    color: var(--teal-800);
+    transition: opacity .2s;
+  }
+  .drag-item:active { cursor: grabbing; opacity: .7; }
+  .drag-item.used { opacity: .3; pointer-events: none; }
+
+  .drop-zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+  .drop-zone {
+    min-height: 80px;
+    border: 2px dashed var(--border);
+    border-radius: 10px;
+    padding: .6rem;
+    text-align: center;
+    transition: border-color .2s, background .2s;
+  }
+  .drop-zone .zone-label { font-size: .75rem; font-weight: 600; margin-bottom: .4rem; color: var(--muted); }
+  .drop-zone.dragover { border-color: var(--teal-400); background: var(--teal-50); }
+  .dropped-item {
+    padding: .25rem .6rem;
+    border-radius: 14px;
+    font-size: .8rem;
+    background: var(--teal-400);
+    color: #fff;
+    margin: .2rem auto;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .dropped-item:hover { background: var(--coral-400); }
+
+  /* Multiple choice */
+  .mc-option {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .55rem .8rem;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: .4rem;
+    cursor: pointer;
+    transition: all .2s;
+    font-size: .9rem;
+    background: var(--card);
+    font-family: 'DM Sans', sans-serif;
+    text-align: left;
+    width: 100%;
+  }
+  .mc-option:hover { border-color: var(--teal-400); background: var(--teal-50); }
+  .mc-option.correct { background: #e8f7ee; border-color: #27ae60; color: #1a5c35; }
+  .mc-option.wrong { background: #feeaea; border-color: #e74c3c; color: #7b1e1e; }
+  .mc-option:disabled { cursor: default; }
+
+  .feedback {
+    display: none;
+    margin-top: .7rem;
+    padding: .7rem 1rem;
+    border-radius: 8px;
+    font-size: .88rem;
+  }
+  .feedback.correct { display: block; background: #e8f7ee; color: #1a5c35; border: 1px solid #27ae60; }
+  .feedback.wrong { display: block; background: #feeaea; color: #7b1e1e; border: 1px solid #e74c3c; }
+
+  /* ── Sorting activity ── */
+  .sort-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+  .sort-col { min-height: 120px; }
+  .sort-col-label {
+    font-size: .78rem; font-weight: 700; color: #fff;
+    padding: .35rem .6rem; border-radius: 6px; text-align: center;
+    margin-bottom: .5rem;
+  }
+  .sort-col.col1 .sort-col-label { background: var(--purple-600); }
+  .sort-col.col2 .sort-col-label { background: var(--teal-600); }
+  .sort-col.col3 .sort-col-label { background: var(--coral-600); }
+  .sort-col .drop-zone { border: 2px dashed var(--border); }
+  .sort-col.col1 .drop-zone.dragover { border-color: var(--purple-400); background: var(--purple-50); }
+  .sort-col.col2 .drop-zone.dragover { border-color: var(--teal-400); background: var(--teal-50); }
+  .sort-col.col3 .drop-zone.dragover { border-color: var(--coral-400); background: var(--coral-50); }
+
+  /* Text answer */
+  .text-answer {
+    width: 100%; border: 1.5px solid var(--border);
+    border-radius: 8px; padding: .6rem .8rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem; resize: vertical; min-height: 70px;
+    background: var(--card); color: var(--text);
+  }
+  .text-answer:focus { outline: none; border-color: var(--teal-400); }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .6rem 1.3rem;
+    border-radius: 8px;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem; font-weight: 600;
+    transition: all .2s;
+  }
+  .btn-primary { background: var(--teal-400); color: #fff; }
+  .btn-primary:hover { background: var(--teal-600); }
+  .btn-secondary { background: var(--gray-100); color: var(--gray-800); }
+  .btn-secondary:hover { background: var(--border); }
+  .btn-next { background: var(--teal-600); color: #fff; margin-top: 1.4rem; padding: .7rem 1.6rem; font-size: 1rem; }
+  .btn-next:hover { background: var(--teal-800); }
+
+  .btn-row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+
+  /* ── Quiz ── */
+  .quiz-question { margin-bottom: 1.6rem; }
+  .quiz-question .q-text { font-weight: 600; margin-bottom: .7rem; font-size: .95rem; }
+  .quiz-score {
+    text-align: center;
+    padding: 2rem;
+    background: var(--teal-50);
+    border-radius: 12px;
+    display: none;
+  }
+  .quiz-score .score-num { font-family: 'DM Serif Display', serif; font-size: 3rem; color: var(--teal-600); }
+  .quiz-score p { color: var(--muted); margin-top: .5rem; }
+
+  /* ── Abschluss ── */
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+  .summary-card {
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .summary-card.s1 { background: var(--purple-50); }
+  .summary-card.s2 { background: var(--teal-50); }
+  .summary-card.s3 { background: var(--coral-50); }
+  .summary-card .big { font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin-bottom: .3rem; }
+  .summary-card.s1 .big { color: var(--purple-600); }
+  .summary-card.s2 .big { color: var(--teal-600); }
+  .summary-card.s3 .big { color: var(--coral-600); }
+  .summary-card p { font-size: .82rem; color: var(--muted); }
+
+  .congrats {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--teal-50), var(--purple-50));
+    border: 1.5px solid var(--teal-100);
+    margin-bottom: 1.5rem;
+  }
+  .congrats .emoji { font-size: 2.5rem; display: block; margin-bottom: .5rem; }
+  .congrats h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; font-weight: 400; margin-bottom: .4rem; }
+  .congrats p { color: var(--muted); font-size: .9rem; }
+
+  /* ── Responsive ── */
+  @media (max-width: 550px) {
+    .drop-zones, .sort-grid { grid-template-columns: 1fr; }
+    .begriffs-grid { grid-template-columns: 1fr; }
+    .video-grid { grid-template-columns: 1fr; }
+    .lesson-header h1 { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="lesson-header">
+  <p class="subject-tag">Wirtschaft · Stunde 3</p>
+  <h1>Bedürfnis, Bedarf & Nachfrage</h1>
+  <p>Eine selbstständige Online-Stunde · ca. 45 Minuten</p>
+  <div class="progress-bar-outer">
+    <div class="progress-bar-inner" id="progressBar"></div>
+  </div>
+  <p class="progress-label" id="progressLabel">Schritt 1 von 5</p>
+</header>
+
+<nav class="step-nav">
+  <button class="step-pill active" onclick="goTo(0)">1 · Einstieg</button>
+  <button class="step-pill" onclick="goTo(1)">2 · Videos</button>
+  <button class="step-pill" onclick="goTo(2)">3 · Begriffe</button>
+  <button class="step-pill" onclick="goTo(3)">4 · Aufgaben</button>
+  <button class="step-pill" onclick="goTo(4)">5 · Quiz</button>
+  <button class="step-pill" onclick="goTo(5)">6 · Abschluss</button>
+</nav>
+
+<main>
+
+<!-- ── SCHRITT 1: EINSTIEG ── -->
+<section class="section active" id="step-0">
+  <div class="section-title">
+    <div class="step-num">1</div>
+    <h2>Willkommen & Lernziele</h2>
+  </div>
+
+  <div class="card">
+    <h3>So funktioniert diese Stunde</h3>
+    <p>Du arbeitest heute selbstständig. Die Stunde ist in 6 Schritte aufgeteilt — oben siehst du, wo du gerade bist. Bearbeite jeden Schritt der Reihe nach und klicke am Ende auf <strong>„Weiter"</strong>.</p>
+    <div style="margin-top:.9rem;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;">
+      <label style="font-size:.88rem;font-weight:600;color:var(--muted);white-space:nowrap">Dein Name:</label>
+      <input id="schuelerName" type="text" placeholder="Vor- und Nachname …" style="flex:1;min-width:180px;border:1.5px solid var(--border);border-radius:8px;padding:.45rem .8rem;font-family:'DM Sans',sans-serif;font-size:.9rem;background:var(--card);color:var(--text)">
+      <label style="font-size:.88rem;font-weight:600;color:var(--muted);white-space:nowrap">Klasse:</label>
+      <input id="schuelerKlasse" type="text" placeholder="z.B. 9b" style="width:80px;border:1.5px solid var(--border);border-radius:8px;padding:.45rem .8rem;font-family:'DM Sans',sans-serif;font-size:.9rem;background:var(--card);color:var(--text)">
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Was du heute lernst</h3>
+    <ul class="lernziel-list">
+      <li><span class="check">✦</span>Du erklärst den Unterschied zwischen <strong>Bedürfnis, Bedarf und Nachfrage</strong>.</li>
+      <li><span class="check">✦</span>Du erkennst, warum nicht jedes Bedürfnis zur Nachfrage wird.</li>
+      <li><span class="check">✦</span>Du ordnest Alltagsbeispiele den drei Begriffen zu.</li>
+      <li><span class="check">✦</span>Du verbindest diese Begriffe mit Maslows Pyramide aus der letzten Stunde.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Denk kurz nach — bevor du startest</h3>
+    <p style="margin-bottom:.7rem">Du siehst einen Sportwagen in einer Werbung. Du denkst: <em>„Den hätte ich gerne!"</em> — aber du kaufst ihn nicht.<br>Warum nicht? Schreib 1–2 Sätze:</p>
+    <textarea id="ta_einstieg" class="text-answer" placeholder="Meine Antwort …"></textarea>
+    <p style="font-size:.8rem; color:var(--muted); margin-top:.4rem">(Kein Test — du kannst frei antworten. Die Antwort kommt gleich im Schritt 3!)</p>
+  </div>
+
+  <button class="btn btn-next" onclick="goTo(1)">Weiter zu den Videos →</button>
+</section>
+
+
+<!-- ── SCHRITT 2: VIDEOS ── -->
+<section class="section" id="step-1">
+  <div class="section-title">
+    <div class="step-num">2</div>
+    <h2>Erklärvideos anschauen</h2>
+  </div>
+
+  <div class="card">
+    <p>Schaue dir <strong>mindestens eines</strong> der folgenden Videos an, bevor du weitermachst. Sie erklären die Begriffe aus verschiedenen Perspektiven.</p>
+  </div>
+
+  <div class="video-grid">
+    <a class="video-card" href="https://www.youtube.com/results?search_query=Bed%C3%BCrfnis+Bedarf+Nachfrage+einfach+erkl%C3%A4rt+Wirtschaft" target="_blank">
+      <div class="video-thumb" style="background:#ffe0d6;">
+        <span>▶</span>
+      </div>
+      <div class="video-info">
+        <div class="platform">YouTube-Suche</div>
+        <div class="vtitle">Bedürfnis, Bedarf & Nachfrage – einfach erklärt</div>
+        <div class="vdesc">Verschiedene Erklärvideos für die Schule – suche und wähle ein passendes aus.</div>
+      </div>
+    </a>
+
+    <a class="video-card" href="https://studyflix.de/wirtschaft/beduerfnis-bedarf-nachfrage-4827/video" target="_blank">
+      <div class="video-thumb" style="background:#d6f0e6;">
+        <span>▶</span>
+      </div>
+      <div class="video-info">
+        <div class="platform">Studyflix</div>
+        <div class="vtitle">Bedürfnis, Bedarf, Nachfrage & Bedürfnisarten</div>
+        <div class="vdesc">Professionelles Erklärvideo speziell für Schule und Ausbildung.</div>
+      </div>
+    </a>
+
+    <a class="video-card" href="https://www.youtube.com/results?search_query=Maslow+Bed%C3%BCrfnispyramide+Wirtschaft+Schule" target="_blank">
+      <div class="video-thumb" style="background:#e8e6ff;">
+        <span>▶</span>
+      </div>
+      <div class="video-info">
+        <div class="platform">YouTube-Suche</div>
+        <div class="vtitle">Verbindung zu Maslows Pyramide</div>
+        <div class="vdesc">Wiederholung aus Stunde 1 — wie hängt Maslow mit Bedarf und Nachfrage zusammen?</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="card" style="margin-top:1.2rem">
+    <h3>Notiz nach dem Video</h3>
+    <p style="margin-bottom:.6rem">Was war für dich der wichtigste Punkt aus dem Video? Ein Satz reicht:</p>
+    <textarea id="ta_video" class="text-answer" placeholder="Das Wichtigste war …"></textarea>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(0)">← Zurück</button>
+    <button class="btn btn-next" onclick="goTo(2)">Weiter zur Begriffsklärung →</button>
+  </div>
+</section>
+
+
+<!-- ── SCHRITT 3: BEGRIFFE ── -->
+<section class="section" id="step-2">
+  <div class="section-title">
+    <div class="step-num">3</div>
+    <h2>Die drei Begriffe</h2>
+  </div>
+
+  <div class="begriffs-grid">
+    <div class="begriffs-card b1">
+      <h3>Bedürfnis</h3>
+      <p class="def">Empfundener Mangel + Wunsch, ihn zu beseitigen</p>
+      <p class="beispiel"><em>„Ich will einen Sportwagen!"</em></p>
+      <span class="formel">noch kein Geld nötig</span>
+    </div>
+    <div class="begriffs-card b2">
+      <h3>Bedarf</h3>
+      <p class="def">Bedürfnis + Kaufkraft (Geld vorhanden)</p>
+      <p class="beispiel"><em>„Ich will ihn und kann ihn mir leisten."</em></p>
+      <span class="formel">Bedürfnis + Geld</span>
+    </div>
+    <div class="begriffs-card b3">
+      <h3>Nachfrage</h3>
+      <p class="def">Bedarf + Kaufabsicht am Markt</p>
+      <p class="beispiel"><em>„Ich kaufe ihn."</em></p>
+      <span class="formel">Bedarf + Kaufentscheidung</span>
+    </div>
+  </div>
+
+  <div class="merksatz">
+    <strong>Merksatz:</strong> Nicht jedes Bedürfnis wird zum Bedarf — und nicht jeder Bedarf wird zur Nachfrage. Erst wer <em>kaufen will und kann</em>, fragt nach.
+  </div>
+
+  <div class="card">
+    <h3>Der Weg zur Nachfrage — Schritt für Schritt</h3>
+    <div style="display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; margin-top:.5rem; font-size:.9rem;">
+      <div style="background:var(--purple-50);border:1.5px solid var(--purple-400);border-radius:8px;padding:.5rem .9rem;color:var(--purple-600);font-weight:600;">Mangel spüren</div>
+      <span style="color:var(--muted)">→</span>
+      <div style="background:var(--purple-50);border:1.5px solid var(--purple-400);border-radius:8px;padding:.5rem .9rem;color:var(--purple-600);font-weight:600;">Bedürfnis</div>
+      <span style="color:var(--muted)">+</span>
+      <div style="background:var(--teal-50);border:1.5px solid var(--teal-400);border-radius:8px;padding:.5rem .9rem;color:var(--teal-600);font-weight:600;">Kaufkraft</div>
+      <span style="color:var(--muted)">→</span>
+      <div style="background:var(--teal-50);border:1.5px solid var(--teal-400);border-radius:8px;padding:.5rem .9rem;color:var(--teal-600);font-weight:600;">Bedarf</div>
+      <span style="color:var(--muted)">+</span>
+      <div style="background:var(--coral-50);border:1.5px solid var(--coral-400);border-radius:8px;padding:.5rem .9rem;color:var(--coral-600);font-weight:600;">Kaufentscheidung</div>
+      <span style="color:var(--muted)">→</span>
+      <div style="background:var(--coral-400);border-radius:8px;padding:.5rem .9rem;color:#fff;font-weight:700;">Nachfrage</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Antwort zur Eingangsfrage</h3>
+    <p>Du wolltest den Sportwagen — aber du kaufst ihn nicht. Warum? Weil entweder <strong>die Kaufkraft fehlt</strong> (kein Bedarf) oder <strong>du dich dagegen entscheidest</strong> (keine Nachfrage). Das Bedürfnis bleibt — der Markt merkt es aber erst, wenn du tatsächlich kaufst.</p>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(1)">← Zurück</button>
+    <button class="btn btn-next" onclick="goTo(3)">Weiter zu den Aufgaben →</button>
+  </div>
+</section>
+
+
+<!-- ── SCHRITT 4: AUFGABEN ── -->
+<section class="section" id="step-3">
+  <div class="section-title">
+    <div class="step-num">4</div>
+    <h2>Aufgaben</h2>
+  </div>
+
+  <!-- Aufgabe 1: Sortieraufgabe -->
+  <div class="aufgabe" id="aufgabe1">
+    <div class="aufgabe-num">Aufgabe 1 · Zuordnen</div>
+    <h3>Ordne die folgenden Situationen dem richtigen Begriff zu.</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:.8rem">Klicke auf eine Situation — wähle dann den richtigen Begriff.</p>
+
+    <div id="sorterCards" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;"></div>
+    <div class="sort-grid" id="sortBuckets">
+      <div class="sort-col col1">
+        <div class="sort-col-label">Bedürfnis</div>
+        <div class="drop-zone" id="bucket-b" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="dropCard(event,'b')"></div>
+      </div>
+      <div class="sort-col col2">
+        <div class="sort-col-label">Bedarf</div>
+        <div class="drop-zone" id="bucket-be" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="dropCard(event,'be')"></div>
+      </div>
+      <div class="sort-col col3">
+        <div class="sort-col-label">Nachfrage</div>
+        <div class="drop-zone" id="bucket-n" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="dropCard(event,'n')"></div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:.8rem">
+      <button class="btn btn-primary" onclick="checkSort()">Prüfen</button>
+      <button class="btn btn-secondary" onclick="resetSort()">Zurücksetzen</button>
+    </div>
+    <div id="sortFeedback" class="feedback"></div>
+  </div>
+
+  <!-- Aufgabe 2: MC -->
+  <div class="aufgabe">
+    <div class="aufgabe-num">Aufgabe 2 · Richtig oder falsch?</div>
+    <h3>Anna möchte ein neues Fahrrad. Sie spart dafür seit 3 Monaten. Worum handelt es sich aktuell?</h3>
+    <button class="mc-option" id="mc2a" onclick="checkMC2('mc2a',false)">A &nbsp; Nachfrage, denn sie kauft bald.</button>
+    <button class="mc-option" id="mc2b" onclick="checkMC2('mc2b',false)">B &nbsp; Bedarf, denn sie hat das Geld noch nicht vollständig.</button>
+    <button class="mc-option" id="mc2c" onclick="checkMC2('mc2c',true)">C &nbsp; Bedürfnis, denn sie will es, hat aber noch keine Kaufkraft.</button>
+    <button class="mc-option" id="mc2d" onclick="checkMC2('mc2d',false)">D &nbsp; Kein wirtschaftlicher Begriff — sie spart ja.</button>
+    <div id="fb2correct" class="feedback correct">Richtig! Anna wünscht sich das Fahrrad, hat aber noch nicht das nötige Geld. Das ist ein klassisches Bedürfnis — die Kaufkraft fehlt noch für den Bedarf.</div>
+    <div id="fb2wrong" class="feedback wrong">Nicht ganz. Überlege: Hat Anna das Geld bereits vollständig? Wenn nicht — kann es dann schon Bedarf oder Nachfrage sein? Schaue noch einmal in Schritt 3 nach.</div>
+  </div>
+
+  <!-- Aufgabe 3: Eigenes Beispiel -->
+  <div class="aufgabe">
+    <div class="aufgabe-num">Aufgabe 3 · Eigenes Beispiel erfinden</div>
+    <h3>Wähle ein Produkt und schreibe je einen Satz für Bedürfnis, Bedarf und Nachfrage.</h3>
+    <p style="font-size:.85rem;color:var(--muted);margin-bottom:.7rem">Tipp: Nimm etwas aus deinem Alltag — Handy, Konzertticket, Sportausrüstung …</p>
+    <input id="ta_produkt" type="text" placeholder="Mein Produkt: …" style="width:100%;border:1.5px solid var(--border);border-radius:8px;padding:.5rem .8rem;font-family:'DM Sans',sans-serif;font-size:.9rem;margin-bottom:.6rem;background:var(--card);color:var(--text)">
+    <textarea id="ta_bed" class="text-answer" style="margin-bottom:.4rem" placeholder="Bedürfnis: …"></textarea>
+    <textarea id="ta_bedf" class="text-answer" style="margin-bottom:.4rem" placeholder="Bedarf: …"></textarea>
+    <textarea id="ta_nachf" class="text-answer" placeholder="Nachfrage: …"></textarea>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:.4rem">Deine Antwort kann niemand außer dir sehen.</p>
+  </div>
+
+  <!-- Aufgabe 4: Transferfrage -->
+  <div class="aufgabe">
+    <div class="aufgabe-num">Aufgabe 4 · Transferfrage</div>
+    <h3>Kann ein Bedürfnis existieren, das NIE zur Nachfrage wird? Begründe kurz.</h3>
+    <textarea id="ta_transfer" class="text-answer" placeholder="Ja/Nein, weil …"></textarea>
+    <button class="btn btn-secondary" style="margin-top:.6rem" onclick="toggleHint('hint4')">Hinweis anzeigen</button>
+    <div id="hint4" style="display:none;margin-top:.6rem;padding:.7rem;background:var(--amber-50);border-radius:8px;font-size:.85rem;border:1px solid var(--amber-400);">
+      <strong>Hinweis:</strong> Denke an sehr arme Menschen, die sich lebensnotwendige Dinge nicht leisten können — oder an Bedürfnisse, für die es gar kein Angebot gibt. Gibt es Bedürfnisse, die kein Markt bedienen kann?
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(2)">← Zurück</button>
+    <button class="btn btn-next" onclick="goTo(4)">Weiter zum Quiz →</button>
+  </div>
+</section>
+
+
+<!-- ── SCHRITT 5: QUIZ ── -->
+<section class="section" id="step-4">
+  <div class="section-title">
+    <div class="step-num">5</div>
+    <h2>Wissensquiz</h2>
+  </div>
+
+  <div class="card">
+    <p>5 Fragen — beantworte sie einzeln. Du siehst sofort, ob du richtig liegst.</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-question" id="q1">
+    <p class="q-text">1. Was ist ein Bedürfnis?</p>
+    <button class="mc-option" onclick="quizAnswer(1,'wrong')">A &nbsp; Ein Kauf, der getätigt wird.</button>
+    <button class="mc-option" onclick="quizAnswer(1,'correct')">B &nbsp; Ein empfundener Mangel mit dem Wunsch, ihn zu beseitigen.</button>
+    <button class="mc-option" onclick="quizAnswer(1,'wrong')">C &nbsp; Ein Wunsch, der auf Kaufkraft trifft.</button>
+    <div id="qfb1" class="feedback"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-question" id="q2">
+    <p class="q-text">2. Was fehlt beim Bedürfnis, damit es zum Bedarf wird?</p>
+    <button class="mc-option" onclick="quizAnswer(2,'wrong')">A &nbsp; Der Wunsch, das Produkt zu kaufen.</button>
+    <button class="mc-option" onclick="quizAnswer(2,'wrong')">B &nbsp; Das Angebot des Unternehmens.</button>
+    <button class="mc-option" onclick="quizAnswer(2,'correct')">C &nbsp; Die Kaufkraft — also das nötige Geld.</button>
+    <div id="qfb2" class="feedback"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-question" id="q3">
+    <p class="q-text">3. Tim will sich ein neues Smartphone kaufen und geht ins Geschäft. Er wählt ein Modell und bezahlt. Welcher Begriff passt?</p>
+    <button class="mc-option" onclick="quizAnswer(3,'wrong')">A &nbsp; Bedürfnis</button>
+    <button class="mc-option" onclick="quizAnswer(3,'wrong')">B &nbsp; Bedarf</button>
+    <button class="mc-option" onclick="quizAnswer(3,'correct')">C &nbsp; Nachfrage</button>
+    <div id="qfb3" class="feedback"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-question" id="q4">
+    <p class="q-text">4. Welche Aussage ist FALSCH?</p>
+    <button class="mc-option" onclick="quizAnswer(4,'wrong')">A &nbsp; Nicht jedes Bedürfnis wird zur Nachfrage.</button>
+    <button class="mc-option" onclick="quizAnswer(4,'correct')">B &nbsp; Jeder Bedarf führt automatisch zur Nachfrage.</button>
+    <button class="mc-option" onclick="quizAnswer(4,'wrong')">C &nbsp; Kaufkraft ist Voraussetzung für den Bedarf.</button>
+    <div id="qfb4" class="feedback"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-question" id="q5">
+    <p class="q-text">5. Was beschreibt der Begriff „Kaufkraft"?</p>
+    <button class="mc-option" onclick="quizAnswer(5,'wrong')">A &nbsp; Der Wunsch, etwas zu kaufen.</button>
+    <button class="mc-option" onclick="quizAnswer(5,'correct')">B &nbsp; Die finanziellen Mittel, um etwas kaufen zu können.</button>
+    <button class="mc-option" onclick="quizAnswer(5,'wrong')">C &nbsp; Das Angebot der Unternehmen am Markt.</button>
+    <div id="qfb5" class="feedback"></div>
+  </div>
+
+  <div id="quizScore" class="quiz-score">
+    <div class="score-num" id="scoreNum">0/5</div>
+    <p id="scoreMsg"></p>
+    <button class="btn btn-next" style="margin-top:1rem" onclick="goTo(5)">Weiter zum Abschluss →</button>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(3)">← Zurück</button>
+  </div>
+</section>
+
+
+<!-- ── SCHRITT 6: ABSCHLUSS ── -->
+<section class="section" id="step-5">
+  <div class="section-title">
+    <div class="step-num">6</div>
+    <h2>Abschluss & Zusammenfassung</h2>
+  </div>
+
+  <div class="congrats">
+    <span class="emoji">&#127775;</span>
+    <h3>Gut gemacht!</h3>
+    <p>Du hast Stunde 3 abgeschlossen. Hier ist deine Zusammenfassung.</p>
+  </div>
+
+  <div class="summary-grid">
+    <div class="summary-card s1">
+      <div class="big">Bedürfnis</div>
+      <p>Empfundener Mangel.<br>Noch keine Kaufkraft nötig.</p>
+    </div>
+    <div class="summary-card s2">
+      <div class="big">Bedarf</div>
+      <p>Bedürfnis + Geld vorhanden.<br>Noch kein Kauf.</p>
+    </div>
+    <div class="summary-card s3">
+      <div class="big">Nachfrage</div>
+      <p>Bedarf + Kaufentscheidung.<br>Wird am Markt wirksam.</p>
+    </div>
+  </div>
+
+  <div class="merksatz">
+    <strong>Zentraler Satz:</strong> Wirtschaft beginnt erst dann, wenn aus einem Bedürfnis durch Kaufkraft ein Bedarf wird — und dieser Bedarf durch eine Kaufentscheidung zur Nachfrage.
+  </div>
+
+  <div class="card">
+    <h3>Verbindung zu Maslow (aus Stunde 1)</h3>
+    <p>Die Bedürfnisse in Maslows Pyramide sind nicht automatisch wirtschaftlich relevant. Erst wenn Menschen <strong>Kaufkraft</strong> haben, können sie ihre Bedürfnisse als Nachfrage am Markt ausdrücken. Genau deshalb sind Grundbedürfnisse (untere Stufen) wirtschaftlich besonders wichtig — fast alle Menschen haben die Kaufkraft, sie zu befriedigen.</p>
+  </div>
+
+  <div class="card">
+    <h3>Ausblick: Was kommt als nächstes?</h3>
+    <p>In Stunde 4 lernst du, welche <strong>Güter und Dienstleistungen</strong> Bedürfnisse befriedigen — und warum nicht alle Güter etwas kosten. Das führt uns dann direkt zum <strong>Knappheitsproblem</strong> in Stunde 5.</p>
+  </div>
+
+  <div class="card">
+    <h3>Selbstreflexion (optional)</h3>
+    <p style="margin-bottom:.6rem">Was hat dir heute am besten geholfen, die Begriffe zu verstehen?</p>
+    <textarea id="ta_feedback" class="text-answer" placeholder="Mein Feedback …"></textarea>
+  </div>
+
+  <div class="card" style="border-color:var(--teal-400);background:var(--teal-50)">
+    <h3 style="color:var(--teal-800)">Deine Abgabe als PDF exportieren</h3>
+    <p style="color:var(--teal-800);margin-bottom:.9rem;font-size:.92rem">Klicke unten, um alle deine Antworten aus dieser Stunde als PDF zu speichern und an deinen Lehrer zu schicken.</p>
+    <div class="btn-row">
+      <button class="btn btn-primary" style="background:var(--teal-600);font-size:1rem;padding:.7rem 1.6rem" onclick="exportPDF()">
+        PDF erstellen &amp; herunterladen
+      </button>
+      <span id="pdfStatus" style="font-size:.85rem;color:var(--teal-600);display:none">Wird erstellt …</span>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:2rem;padding:1rem;background:var(--gray-50);border-radius:10px;font-size:.85rem;color:var(--muted);">
+    Stunde 3 abgeschlossen · Wirtschaft Grundkurs
+  </div>
+</section>
+
+</main>
+
+<script>
+// ── Zustand ──
+let currentStep = 0;
+const totalSteps = 6;
+const quizAnswers = {};
+let quizCorrect = 0;
+
+// ── Navigation ──
+function goTo(step) {
+  document.querySelectorAll('.section').forEach((s,i) => s.classList.toggle('active', i === step));
+  document.querySelectorAll('.step-pill').forEach((p,i) => {
+    p.classList.toggle('active', i === step);
+    if (i < step) p.classList.add('done'); else p.classList.remove('done');
+  });
+  currentStep = step;
+  updateProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function updateProgress() {
+  const pct = Math.round((currentStep / (totalSteps - 1)) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `Schritt ${currentStep + 1} von ${totalSteps}`;
+}
+
+// ── Aufgabe 1: Sort ──
+const sortItems = [
+  { id:'s1', text:'Lena hat Hunger und denkt an eine Pizza.', correct:'b' },
+  { id:'s2', text:'Jonas kauft im Supermarkt Nudeln.', correct:'n' },
+  { id:'s3', text:'Sarah will ein Auto, hat Geld gespart und könnte es sich leisten — entscheidet sich aber noch nicht.', correct:'be' },
+  { id:'s4', text:'Tim träumt von einer Villa.', correct:'b' },
+  { id:'s5', text:'Anna bestellt online ein Buch und bezahlt.', correct:'n' },
+  { id:'s6', text:'Max hat genug Geld für ein Konzertticket und plant es zu kaufen.', correct:'be' },
+];
+
+function initSort() {
+  const container = document.getElementById('sorterCards');
+  container.innerHTML = '';
+  sortItems.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'drag-item';
+    el.id = 'card-' + item.id;
+    el.draggable = true;
+    el.textContent = item.text;
+    el.addEventListener('dragstart', e => e.dataTransfer.setData('text', item.id));
+    el.addEventListener('click', () => { if (!el.classList.contains('used')) tapSelect(item.id); });
+    container.appendChild(el);
+  });
+  ['b','be','n'].forEach(b => { document.getElementById('bucket-'+b).innerHTML = ''; });
+}
+
+let tapped = null;
+function tapSelect(id) {
+  if (tapped === id) { tapped = null; return; }
+  tapped = id;
+}
+
+function dropCard(e, bucket) {
+  e.preventDefault();
+  const id = e.dataTransfer.getData('text');
+  placeCard(id, bucket);
+  e.currentTarget.classList.remove('dragover');
+}
+
+function placeCard(id, bucket) {
+  const zone = document.getElementById('bucket-' + bucket);
+  const src = document.getElementById('card-' + id);
+  if (!src) return;
+  const tag = document.createElement('div');
+  tag.className = 'dropped-item';
+  tag.textContent = sortItems.find(s=>s.id===id).text.substring(0,40) + '…';
+  tag.dataset.id = id;
+  tag.title = 'Klicken zum Entfernen';
+  tag.onclick = () => { returnCard(id); tag.remove(); };
+  zone.appendChild(tag);
+  src.classList.add('used');
+}
+
+function returnCard(id) {
+  const src = document.getElementById('card-' + id);
+  if (src) src.classList.remove('used');
+}
+
+function checkSort() {
+  let correct = 0;
+  ['b','be','n'].forEach(bucket => {
+    const zone = document.getElementById('bucket-' + bucket);
+    zone.querySelectorAll('.dropped-item').forEach(tag => {
+      const item = sortItems.find(s => s.id === tag.dataset.id);
+      if (item && item.correct === bucket) correct++;
+    });
+  });
+  const fb = document.getElementById('sortFeedback');
+  const total = document.querySelectorAll('.dropped-item').length;
+  if (correct === sortItems.length) {
+    fb.className = 'feedback correct'; fb.textContent = `Perfekt! Alle ${correct} Situationen richtig zugeordnet.`;
+  } else {
+    fb.className = 'feedback wrong'; fb.textContent = `${correct} von ${total} platzierten Karten korrekt. Prüfe nochmal: Bedarf = Bedürfnis + Kaufkraft, Nachfrage = Bedarf + Kauf.`;
+  }
+}
+
+function resetSort() {
+  document.getElementById('sortFeedback').className = 'feedback';
+  initSort();
+}
+
+// ── MC Aufgabe 2 ──
+function checkMC2(id, correct) {
+  ['mc2a','mc2b','mc2c','mc2d'].forEach(x => {
+    document.getElementById(x).disabled = true;
+    document.getElementById(x).style.pointerEvents = 'none';
+  });
+  const el = document.getElementById(id);
+  el.classList.add(correct ? 'correct' : 'wrong');
+  document.getElementById('fb2correct').style.display = correct ? 'block' : 'none';
+  document.getElementById('fb2wrong').style.display = correct ? 'none' : 'block';
+}
+
+// ── Quiz ──
+const quizFeedbacks = {
+  1: { correct: 'Richtig! Ein Bedürfnis ist immer ein empfundener Mangel verbunden mit dem Wunsch, ihn zu beseitigen.', wrong: 'Nicht ganz. Ein Kauf oder Kaufwunsch ist noch kein Bedürfnis. Bedürfnis = Mangelempfinden.' },
+  2: { correct: 'Richtig! Kaufkraft (Geld) ist die entscheidende Brücke zwischen Bedürfnis und Bedarf.', wrong: 'Noch nicht ganz. Der Wunsch ist schon im Bedürfnis vorhanden — was fehlt, ist das Geld.' },
+  3: { correct: 'Richtig! Tim kauft tatsächlich — das ist eine Kaufentscheidung am Markt = Nachfrage.', wrong: 'Tim kauft gerade ein — er entscheidet sich aktiv am Markt. Das ist Nachfrage.' },
+  4: { correct: 'Richtig! Nicht jeder Bedarf führt zur Nachfrage — man kann kaufen können (Bedarf), aber trotzdem entscheiden, es nicht zu tun.', wrong: 'Das ist tatsächlich falsch! Auch wer Geld hat, muss nicht kaufen. Nachfrage erfordert eine Kaufentscheidung.' },
+  5: { correct: 'Richtig! Kaufkraft = finanzielle Mittel, also Geld das vorhanden ist.', wrong: 'Der Wunsch zu kaufen ist schon im Bedürfnis. Kaufkraft bezieht sich auf das tatsächlich vorhandene Geld.' },
+};
+
+function quizAnswer(qNum, result) {
+  if (quizAnswers[qNum]) return;
+  quizAnswers[qNum] = result;
+  const fb = document.getElementById('qfb' + qNum);
+  const isCorrect = result === 'correct';
+  if (isCorrect) quizCorrect++;
+  fb.className = 'feedback ' + (isCorrect ? 'correct' : 'wrong');
+  fb.textContent = quizFeedbacks[qNum][result];
+  document.querySelectorAll(`#q${qNum} .mc-option`).forEach(b => {
+    b.disabled = true; b.style.pointerEvents = 'none';
+  });
+  if (Object.keys(quizAnswers).length === 5) showScore();
+}
+
+function showScore() {
+  const scoreDiv = document.getElementById('quizScore');
+  scoreDiv.style.display = 'block';
+  document.getElementById('scoreNum').textContent = quizCorrect + '/5';
+  const msgs = ['Noch etwas üben — schau nochmal in Schritt 3!', 'Nicht schlecht — lies die Rückmeldungen durch.', 'Gut! Du hast die meisten Fragen richtig.', 'Sehr gut! Fast perfekt.', 'Perfekt! Du beherrschst die drei Begriffe.'];
+  document.getElementById('scoreMsg').textContent = msgs[quizCorrect] || msgs[4];
+}
+
+// ── Hint toggle ──
+function toggleHint(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ── PDF Export ──
+function getSortResults() {
+  const bucketLabels = { b: 'Bedürfnis', be: 'Bedarf', n: 'Nachfrage' };
+  const lines = [];
+  ['b','be','n'].forEach(key => {
+    const zone = document.getElementById('bucket-' + key);
+    const items = zone ? [...zone.querySelectorAll('.dropped-item')].map(el => {
+      const id = el.dataset.id;
+      const item = sortItems.find(s => s.id === id);
+      return item ? item.text : el.textContent;
+    }) : [];
+    lines.push(bucketLabels[key] + ': ' + (items.length ? items.join(' / ') : '(keine Zuordnung)'));
+  });
+  return lines;
+}
+
+function getMC2Answer() {
+  const opts = ['mc2a','mc2b','mc2c','mc2d'];
+  for (const id of opts) {
+    const el = document.getElementById(id);
+    if (el && el.classList.contains('correct')) return el.textContent.trim() + ' [richtig]';
+    if (el && el.classList.contains('wrong')) return el.textContent.trim() + ' [falsch]';
+  }
+  return '(nicht beantwortet)';
+}
+
+function getQuizSummary() {
+  const qTexts = {
+    1: 'Was ist ein Bedürfnis?',
+    2: 'Was fehlt beim Bedürfnis für den Bedarf?',
+    3: 'Tim kauft ein Smartphone — welcher Begriff?',
+    4: 'Welche Aussage ist falsch?',
+    5: 'Was beschreibt Kaufkraft?',
+  };
+  const lines = [];
+  for (let i = 1; i <= 5; i++) {
+    const res = quizAnswers[i];
+    lines.push(`F${i}: ${qTexts[i]} → ${res === 'correct' ? 'richtig' : res === 'wrong' ? 'falsch' : 'offen'}`);
+  }
+  lines.push(`Gesamtergebnis: ${quizCorrect}/5`);
+  return lines;
+}
+
+function exportPDF() {
+  const status = document.getElementById('pdfStatus');
+  status.style.display = 'inline';
+
+  const name = document.getElementById('schuelerName').value.trim() || '(kein Name)';
+  const klasse = document.getElementById('schuelerKlasse').value.trim() || '—';
+  const datum = new Date().toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit', year:'numeric' });
+
+  const doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+  const W = 210, margin = 18, lineH = 7, colW = W - margin * 2;
+  let y = 0;
+
+  const teal   = [15, 110, 86];
+  const purple = [83, 74, 183];
+  const gray   = [95, 94, 90];
+  const dark   = [26, 26, 24];
+  const lightBg = [240, 252, 248];
+
+  function ensurePage(need) {
+    if (y + need > 275) { doc.addPage(); y = 18; }
+  }
+
+  function sectionHeader(label, color) {
+    ensurePage(14);
+    doc.setFillColor(...color);
+    doc.roundedRect(margin, y, colW, 9, 2, 2, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(255, 255, 255);
+    doc.text(label, margin + 4, y + 6.2);
+    y += 13;
+  }
+
+  function questionBlock(label, answer) {
+    ensurePage(20);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(...gray);
+    doc.text(label, margin, y);
+    y += 5;
+    const lines = doc.splitTextToSize(answer || '(keine Eingabe)', colW - 4);
+    doc.setFillColor(...lightBg);
+    const boxH = Math.max(8, lines.length * 5.2 + 4);
+    ensurePage(boxH + 4);
+    doc.roundedRect(margin, y, colW, boxH, 1.5, 1.5, 'F');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(...dark);
+    doc.text(lines, margin + 3, y + 5.2);
+    y += boxH + 5;
+  }
+
+  function multiLines(items, color) {
+    items.forEach(line => {
+      ensurePage(8);
+      const wrapped = doc.splitTextToSize(line, colW - 6);
+      doc.setFillColor(...lightBg);
+      const bh = Math.max(7, wrapped.length * 5 + 3);
+      doc.roundedRect(margin, y, colW, bh, 1.5, 1.5, 'F');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(...dark);
+      doc.text(wrapped, margin + 3, y + 4.8);
+      y += bh + 3;
+    });
+  }
+
+  // ── Cover ──
+  doc.setFillColor(...teal);
+  doc.rect(0, 0, 210, 38, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(18);
+  doc.setTextColor(255, 255, 255);
+  doc.text('Stunde 3 · Bedürfnis, Bedarf & Nachfrage', margin, 18);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(10);
+  doc.text('Wirtschaft Grundkurs · Online-Stunde · Schülerabgabe', margin, 26);
+  doc.setFontSize(9);
+  doc.text(`Name: ${name}   |   Klasse: ${klasse}   |   Datum: ${datum}`, margin, 34);
+  y = 46;
+
+  // ── Schritt 1 ──
+  sectionHeader('Schritt 1 · Einstieg', teal);
+  questionBlock('Meine erste Idee (Sportwagen-Frage):', document.getElementById('ta_einstieg').value);
+
+  // ── Schritt 2 ──
+  sectionHeader('Schritt 2 · Notiz nach dem Video', teal);
+  questionBlock('Das Wichtigste aus dem Video:', document.getElementById('ta_video').value);
+
+  // ── Aufgabe 1 ──
+  sectionHeader('Aufgabe 1 · Zuordnung der Situationen', purple);
+  multiLines(getSortResults(), teal);
+  y += 2;
+
+  // ── Aufgabe 2 ──
+  sectionHeader('Aufgabe 2 · Multiple Choice (Anna & das Fahrrad)', purple);
+  questionBlock('Meine Antwort:', getMC2Answer());
+
+  // ── Aufgabe 3 ──
+  sectionHeader('Aufgabe 3 · Eigenes Beispiel', purple);
+  questionBlock('Mein Produkt:', document.getElementById('ta_produkt').value);
+  questionBlock('Bedürfnis:', document.getElementById('ta_bed').value);
+  questionBlock('Bedarf:', document.getElementById('ta_bedf').value);
+  questionBlock('Nachfrage:', document.getElementById('ta_nachf').value);
+
+  // ── Aufgabe 4 ──
+  sectionHeader('Aufgabe 4 · Transferfrage', purple);
+  questionBlock('Kann ein Bedürfnis nie zur Nachfrage werden?', document.getElementById('ta_transfer').value);
+
+  // ── Quiz ──
+  sectionHeader('Schritt 5 · Quiz-Ergebnisse', [83, 74, 183]);
+  multiLines(getQuizSummary(), purple);
+
+  // ── Selbstreflexion ──
+  sectionHeader('Schritt 6 · Selbstreflexion', teal);
+  questionBlock('Was hat mir heute am besten geholfen?', document.getElementById('ta_feedback').value);
+
+  // ── Footer on each page ──
+  const pageCount = doc.getNumberOfPages();
+  for (let p = 1; p <= pageCount; p++) {
+    doc.setPage(p);
+    doc.setFontSize(8);
+    doc.setTextColor(...gray);
+    doc.text(`Wirtschaft · Stunde 3 · ${name} · Seite ${p} von ${pageCount}`, margin, 290);
+    doc.setDrawColor(...teal);
+    doc.setLineWidth(0.4);
+    doc.line(margin, 287, W - margin, 287);
+  }
+
+  const safeName = name.replace(/[^a-z0-9äöü]/gi, '_');
+  doc.save(`Abgabe_Stunde3_${safeName}.pdf`);
+  status.textContent = 'Gespeichert!';
+  setTimeout(() => { status.style.display = 'none'; }, 3000);
+}
+
+// ── Init ──
+initSort();
+updateProgress();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
